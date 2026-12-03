@@ -276,13 +276,17 @@ func updateDaclEntries() {
 	var aceNoPropagate string
 
 	object = objectNameInputDacl.GetText()
-	hexSD, err = lc.GetSecurityDescriptor(object)
+	hexSD, err = lc.GetSecurityDescriptor(object, Deleted)
 
 	sd = nil
 	parsedAces = nil
 
 	if err == nil {
 		sd = sdl.NewSD(hexSD)
+		if sd == nil {
+			updateLog("Failed to parse SD for '"+object+"'", "red")
+			return
+		}
 
 		numAces := strconv.Itoa(len(sd.DACL.Aces))
 
