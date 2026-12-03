@@ -9,7 +9,7 @@
     let
       supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
-      version = "2.11.1-${self.shortRev or "dirty"}";
+      version = "2.12.2-${self.shortRev or "dirty"}";
     in
     {
       packages = forAllSystems (system:
@@ -21,7 +21,7 @@
             pname = "godap";
             inherit version;
             src = self;
-            vendorHash = "sha256-D5Eq2JFIEmxO/FBGON+nKtGktWPOzXfv8l5akRTpz7Q=";
+            vendorHash = "sha256-wqBpsZdfU9xOGKbspWYq8A6xmCrIQrKFhx4s7M6K6/M=";
             ldflags = [
               "-s" "-w"
             ];
